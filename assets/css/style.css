@@ -40,7 +40,7 @@ li { margin-bottom: .35em; }
 .skip:focus { left: 8px; }
 
 .wrap { width: min(100% - 40px, var(--max)); margin-inline: auto; }
-section { padding: 88px 0; }
+section { padding: 88px 0; scroll-margin-top: 68px; }
 .eyebrow { font: 600 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; display: block; }
 .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 62ch; }
 .muted { color: var(--muted); }
