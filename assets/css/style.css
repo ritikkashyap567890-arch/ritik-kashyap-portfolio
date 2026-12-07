@@ -319,7 +319,7 @@ section { padding: 96px 0; scroll-margin-top: 72px; }
   .nav ul.open { display: flex; }
   .nav ul li { margin: 0; }
   .nav ul a { display: block; padding: 13px 0; border-bottom: 1px solid var(--navy-line); font-size: 1rem; }
-  .nav ul .btn { margin-top: 14px; border-bottom: 0; }
+  .nav ul .btn { margin-top: 14px; border-bottom: 0; display: flex; justify-content: center; }
   .hero-grid, .about-grid, .feature, .contact { grid-template-columns: 1fr; }
   .hero-photo { justify-self: start; width: min(100%, 340px); margin-left: 24px; }
   .hero-stats { grid-template-columns: repeat(2, 1fr); }
