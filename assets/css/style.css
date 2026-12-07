@@ -389,3 +389,4 @@ section { padding: 96px 0; scroll-margin-top: 72px; }
 .gallery.preview img { aspect-ratio: 4/5; object-fit: cover; object-position: top; }
 @media (max-width: 900px) { .gallery.preview { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cs-hero .eyebrow, .hero .eyebrow, .contact .eyebrow { color: var(--accent-on-dark); }
