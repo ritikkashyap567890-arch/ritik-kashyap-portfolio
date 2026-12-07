@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Cover template</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Used only to render portfolio cover images. Query: ?w=1600&h=1200&title=..&sub=..&tag=..&img=..&imgs=a,b,c */
+  html, body { margin: 0; }
+  body { width: var(--w); height: var(--h); overflow: hidden; font-family: Inter, sans-serif; background: #0d1424; color: #fff; position: relative; }
+  .bg { position: absolute; inset: 0; background: radial-gradient(900px 600px at 85% 0%, rgba(251,146,60,.35), transparent 60%), radial-gradient(800px 600px at 0% 100%, rgba(15,118,110,.35), transparent 60%); }
+  .shot { position: absolute; left: 50%; bottom: -40%; transform: translateX(-50%); width: 74%; border-radius: 22px 22px 0 0; overflow: hidden; box-shadow: 0 -20px 80px rgba(0,0,0,.5); border: 2px solid rgba(255,255,255,.14); opacity: .55; }
+  .shot img { width: 100%; display: block; }
+  .collage { position: absolute; inset: 0; display: flex; gap: 2.2%; justify-content: center; align-items: center; opacity: .33; transform: rotate(-6deg) scale(1.15); }
+  .collage img { height: 62%; border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .shade { position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(13,20,36,.92), rgba(13,20,36,.55) 75%, rgba(13,20,36,.2)); }
+  .safe { position: absolute; left: 20%; right: 20%; top: 22%; bottom: 22%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: calc(var(--h) * .025); }
+  .tag { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #fb923c; font-size: calc(var(--h) * .024); padding: .55em 1.1em; border: 2px solid rgba(251,146,60,.5); border-radius: 999px; background: rgba(13,20,36,.6); }
+  h1 { margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.06; letter-spacing: -.01em; font-size: calc(var(--h) * .095); text-shadow: 0 4px 30px rgba(0,0,0,.5); }
+  p { margin: 0; color: #d5dbe6; font-size: calc(var(--h) * .03); line-height: 1.4; font-weight: 500; max-width: 26ch; }
+  .by { position: absolute; left: 0; right: 0; top: 7%; text-align: center; font-weight: 600; color: #c6cedb; font-size: calc(var(--h) * .024); letter-spacing: .04em; }
+  .by b { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: .5em; background: linear-gradient(135deg,#fb923c,#c2410c); color: #fff; margin-right: .5em; font-size: .9em; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div id="media"></div>
+<div class="shade"></div>
+<div class="by"><b>RK</b>Ritik Kashyap · Portfolio</div>
+<div class="safe"><span class="tag" id="tag"></span><h1 id="title"></h1><p id="sub"></p></div>
+<script>
+  var q = new URLSearchParams(location.search);
+  document.body.style.setProperty('--w', (q.get('w') || 1600) + 'px');
+  document.body.style.setProperty('--h', (q.get('h') || 1200) + 'px');
+  document.getElementById('title').textContent = q.get('title') || '';
+  document.getElementById('sub').textContent = q.get('sub') || '';
+  var t = q.get('tag'); if (t) document.getElementById('tag').textContent = t; else document.getElementById('tag').remove();
+  var m = document.getElementById('media');
+  if (q.get('img')) m.innerHTML = '<div class="shot"><img src="' + q.get('img') + '" alt=""></div>';
+  if (q.get('imgs')) m.innerHTML = '<div class="collage">' + q.get('imgs').split(',').map(function (s) { return '<img src="' + s + '" alt="">'; }).join('') + '</div>';
+</script>
+</body>
+</html>
